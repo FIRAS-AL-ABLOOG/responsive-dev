@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta name="description" content="موقع تعليمي شامل يشرح خصائص التصميم المتجاوب والتعامل معها , responsive,">
+   
+    <title>Responsive>dev - شرح Responsive Design</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-text">Responsive<span class="logo-accent">></span>dev</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active" data-section="home">الرئيسية</a>
+                <a href="#overflow" class="nav-link" data-section="overflow">Overflow</a>
+                <a href="#viewport" class="nav-link" data-section="viewport">Viewport</a>
+                <a href="#media-queries" class="nav-link" data-section="media-queries">Media Queries</a>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="searchInput" 
+                        placeholder="ابحث في الموقع..."
+                        data-placeholder-en="Search the site..."
+                    >
+                    <button class="search-btn" id="searchBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Language Switcher -->
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ar">العربية</button>
+                    <button class="lang-btn" data-lang="en">English</button>
+                </div>
+
+                <!-- Theme Switcher -->
+                <button class="theme-toggle" id="themeToggle" title="تبديل الوضع">
+                    <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Results Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <button class="search-modal-close" id="searchModalClose">×</button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section home-section">
+            <div class="section-container">
+                <div class="hero-content">
+                    <h1 class="hero-title" data-ar="مرحباً بك في Responsive>dev" data-en="Welcome to Responsive>dev">
+                        مرحباً بك في Responsive>dev
+                    </h1>
+                    <p class="hero-subtitle" data-ar="دليلك الشامل لفهم التصميم المتجاوب" data-en="Your comprehensive guide to understanding Responsive Design">
+                        دليلك الشامل لفهم التصميم المتجاوب
+                    </p>
+                    <p class="hero-description" data-ar="في هذا الموقع، ستتعلم كل ما تحتاج لمعرفته عن التصميم المتجاوب (Responsive Design)، وكيفية بناء مواقع ويب تتكيف مع جميع أحجام الشاشات والأجهزة المختلفة." data-en="On this site, you will learn everything you need to know about Responsive Design, and how to build websites that adapt to all screen sizes and different devices.">
+                        في هذا الموقع، ستتعلم كل ما تحتاج لمعرفته عن التصميم المتجاوب (Responsive Design)، وكيفية بناء مواقع ويب تتكيف مع جميع أحجام الشاشات والأجهزة المختلفة.
+                    </p>
+                </div>
+
+                <!-- SVG Illustration -->
+                <div class="hero-illustration">
+                    <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" class="responsive-svg">
+                        <!-- Desktop Device -->
+                        <g class="device desktop-device">
+                            <rect x="20" y="30" width="100" height="70" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="25" y="35" width="90" height="55" fill="currentColor" opacity="0.1"/>
+                            <text x="70" y="68" text-anchor="middle" font-size="8" fill="currentColor">Desktop</text>
+                        </g>
+
+                        <!-- Tablet Device -->
+                        <g class="device tablet-device">
+                            <rect x="150" y="50" width="70" height="90" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="155" y="55" width="60" height="80" fill="currentColor" opacity="0.1"/>
+                            <text x="185" y="100" text-anchor="middle" font-size="8" fill="currentColor">Tablet</text>
+                        </g>
+
+                        <!-- Mobile Device -->
+                        <g class="device mobile-device">
+                            <rect x="260" y="80" width="50" height="80" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="263" y="83" width="44" height="70" fill="currentColor" opacity="0.1"/>
+                            <text x="285" y="120" text-anchor="middle" font-size="7" fill="currentColor">Mobile</text>
+                        </g>
+
+                        <!-- Connection Lines -->
+                        <path d="M 120 65 Q 150 50 150 95" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="3,3" opacity="0.5"/>
+                        <path d="M 220 95 Q 240 85 260 120" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="3,3" opacity="0.5"/>
+
+                        <!-- Responsive Indicator -->
+                        <text x="200" y="250" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">
+                            <tspan data-ar="تصميم متجاوب يعمل على جميع الأجهزة" data-en="Responsive design works on all devices">تصميم متجاوب يعمل على جميع الأجهزة</tspan>
+                        </text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overflow Section -->
+        <section id="overflow" class="section overflow-section">
+            <div class="section-container">
+                <h2 class="section-title" data-ar="فهم خاصية Overflow" data-en="Understanding Overflow Property">
+                    فهم خاصية Overflow
+                </h2>
+
+                <div class="content-grid">
+                    <div class="content-block fade-in-up">
+                        <h3 class="content-subtitle" data-ar="ما هي خاصية Overflow؟" data-en="What is Overflow Property?">
+                            ما هي خاصية Overflow؟
+                        </h3>
+                        <p data-ar="خاصية overflow تتحكم في كيفية التعامل مع المحتوى الذي يتجاوز حدود العنصر. تستخدم هذه الخاصية للتحكم في ظهور أشرطة التمرير وإخفاء المحتوى الزائد." data-en="The overflow property controls how content that exceeds the element's boundaries is handled. This property is used to control the appearance of scrollbars and hide excess content.">
+                            خاصية overflow تتحكم في كيفية التعامل مع المحتوى الذي يتجاوز حدود العنصر. تستخدم هذه الخاصية للتحكم في ظهور أشرطة التمرير وإخفاء المحتوى الزائد.
+                        </p>
+                    </div>
+
+                    <div class="content-block fade-in-up">
+                        <h3 class="content-subtitle" data-ar="قيم Overflow الأساسية" data-en="Basic Overflow Values">
+                            قيم Overflow الأساسية
+                        </h3>
+                        <ul class="feature-list">
+                            <li data-ar="visible - يعرض المحتوى خارج الحدود" data-en="visible - displays content outside boundaries">
+                                <strong>visible</strong>: يعرض المحتوى خارج الحدود
+                            </li>
+                            <li data-ar="hidden - يخفي المحتوى الزائد" data-en="hidden - hides excess content">
+                                <strong>hidden</strong>: يخفي المحتوى الزائد
+                            </li>
+                            <li data-ar="scroll - يضيف أشرطة تمرير دائمة" data-en="scroll - adds permanent scrollbars">
+                                <strong>scroll</strong>: يضيف أشرطة تمرير دائمة
+                            </li>
+                            <li data-ar="auto - يضيف أشرطة تمرير عند الحاجة" data-en="auto - adds scrollbars when needed">
+                                <strong>auto</strong>: يضيف أشرطة تمرير عند الحاجة
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="code-example fade-in-up">
+                        <h3 class="content-subtitle" data-ar="مثال عملي" data-en="Practical Example">
+                            مثال عملي
+                        </h3>
+                        <pre class="code-block"><code>/* مثال على استخدام overflow */
+.container {
+    width: 300px;
+    height: 200px;
+    overflow: auto;
+    border: 2px solid #007bff;
+    padding: 10px;
+}
+
+.container-hidden {
+    overflow: hidden;
+}
+
+.container-scroll {
+    overflow-x: scroll;
+    overflow-y: auto;
+}</code></pre>
+                    </div>
+
+                    <div class="demo-box fade-in-up">
+                        <h3 class="content-subtitle" data-ar="تطبيق عملي" data-en="Live Demo">
+                            تطبيق عملي
+                        </h3>
+                        <div class="overflow-demo">
+                            <div class="overflow-item" style="overflow: auto;">
+                                <p data-ar="هذا النص يوضح خاصية overflow: auto. عندما يتجاوز المحتوى الحد المسموح به، ستظهر أشرطة تمرير تسمح لك بالتنقل عبر المحتوى. جرب التمرير الآن!" data-en="This text demonstrates the overflow: auto property. When content exceeds the allowed limit, scrollbars will appear allowing you to navigate through the content. Try scrolling now!">
+                                    هذا النص يوضح خاصية overflow: auto. عندما يتجاوز المحتوى الحد المسموح به، ستظهر أشرطة تمرير تسمح لك بالتنقل عبر المحتوى. جرب التمرير الآن!
+                                </p>
+                                <p data-ar="يمكنك استخدام overflow-x و overflow-y للتحكم في التمرير الأفقي والعمودي بشكل منفصل." data-en="You can use overflow-x and overflow-y to control horizontal and vertical scrolling separately.">
+                                    يمكنك استخدام overflow-x و overflow-y للتحكم في التمرير الأفقي والعمودي بشكل منفصل.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Viewport Section -->
+        <section id="viewport" class="section viewport-section">
+            <div class="section-container">
+                <h2 class="section-title" data-ar="Viewport Meta Tag - أساس التصميم المتجاوب" data-en="Viewport Meta Tag - Foundation of Responsive Design">
+                    Viewport Meta Tag - أساس التصميم المتجاوب
+                </h2>
+
+                <div class="content-grid">
+                    <div class="content-block fade-in-up">
+                        <h3 class="content-subtitle" data-ar="ما هو Viewport Meta Tag؟" data-en="What is Viewport Meta Tag?">
+                            ما هو Viewport Meta Tag؟
+                        </h3>
+                        <p data-ar="هذا الكود الحاسم يخبر المتصفح كيفية التعامل مع عرض الصفحة وتكبيرها. بدون هذا الكود، ستبدو الصفحات غير متجاوبة على الهواتف الذكية." data-en="This critical code tells the browser how to handle the page's width and zoom. Without this code, pages will not appear responsive on smartphones.">
+                            هذا الكود الحاسم يخبر المتصفح كيفية التعامل مع عرض الصفحة وتكبيرها. بدون هذا الكود، ستبدو الصفحات غير متجاوبة على الهواتف الذكية.
+                        </p>
+                    </div>
+
+                    <div class="code-example fade-in-up">
+                        <h3 class="content-subtitle" data-ar="الكود الأساسي" data-en="Basic Code">
+                            الكود الأساسي
+                        </h3>
+                        <pre class="code-block"><code>&lt;meta name="viewport" 
+      content="width=device-width, 
+               initial-scale=1, 
+               maximum-scale=1"&gt;</code></pre>
+                    </div>
+
+                    <div class="content-block fade-in-up">
+                        <h3 class="content-subtitle" data-ar="شرح كل معامل" data-en="Explanation of Each Parameter">
+                            شرح كل معامل
+                        </h3>
+                        <div class="parameter-list">
+                            <div class="parameter-item">
+                                <span class="param-name">width=device-width</span>
+                                <p data-ar="يجعل عرض الصفحة مساوياً لعرض الجهاز" data-en="Makes the page width equal to the device width">
+                                    يجعل عرض الصفحة مساوياً لعرض الجهاز
+                                </p>
+                            </div>
+                            <div class="parameter-item">
+                                <span class="param-name">initial-scale=1</span>
+                                <p data-ar="يحدد مستوى التكبير الأولي (1 = بدون تكبير)" data-en="Sets the initial zoom level (1 = no zoom)">
+                                    يحدد مستوى التكبير الأولي (1 = بدون تكبير)
+                                </p>
+                            </div>
+                            <div class="parameter-item">
+                                <span class="param-name">maximum-scale=1</span>
+                                <p data-ar="يحدد الحد الأقصى للتكبير (يمنع التكبير الزائد)" data-en="Sets the maximum zoom level (prevents excessive zoom)">
+                                    يحدد الحد الأقصى للتكبير (يمنع التكبير الزائد)
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-box fade-in-up">
+                        <h3 class="content-subtitle" data-ar="التأثير العملي" data-en="Practical Impact">
+                            التأثير العملي
+                        </h3>
+                        <div class="viewport-comparison">
+                            <div class="comparison-item">
+                                <h4 data-ar="بدون Viewport Meta Tag" data-en="Without Viewport Meta Tag">بدون Viewport Meta Tag</h4>
+                                <div class="device-preview">
+                                    <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="10" y="10" width="180" height="280" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                        <rect x="20" y="20" width="160" height="260" fill="currentColor" opacity="0.05"/>
+                                        <text x="100" y="150" text-anchor="middle" font-size="10" fill="currentColor" data-ar="محتوى صغير جداً" data-en="Content too small">محتوى صغير جداً</text>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="comparison-item">
+                                <h4 data-ar="مع Viewport Meta Tag" data-en="With Viewport Meta Tag">مع Viewport Meta Tag</h4>
+                                <div class="device-preview">
+                                    <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="10" y="10" width="180" height="280" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+                                        <rect x="20" y="20" width="160" height="260" fill="currentColor" opacity="0.05"/>
+                                        <text x="100" y="150" text-anchor="middle" font-size="14" fill="currentColor" data-ar="محتوى واضح وقابل للقراءة" data-en="Clear and readable content">محتوى واضح وقابل للقراءة</text>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Media Queries Section -->
+        <section id="media-queries" class="section media-queries-section">
+            <div class="section-container">
+                <h2 class="section-title" data-ar="Media Queries - الكود الاستثنائي للتجاوب السريع" data-en="Media Queries - Exceptional Code for Rapid Responsiveness">
+                    Media Queries - الكود الاستثنائي للتجاوب السريع
+                </h2>
+
+                <div class="content-grid">
+                    <div class="content-block fade-in-up">
+                        <h3 class="content-subtitle" data-ar="ما هي Media Queries؟" data-en="What are Media Queries?">
+                            ما هي Media Queries؟
+                        </h3>
+                        <p data-ar="Media Queries هي قواعد CSS تطبق أنماط مختلفة بناءً على خصائص الجهاز مثل عرض الشاشة والارتفاع والاتجاه. هذا يسمح بإنشاء تصاميم متجاوبة حقاً." data-en="Media Queries are CSS rules that apply different styles based on device properties like screen width and height. This allows for truly responsive designs.">
+                            Media Queries هي قواعد CSS تطبق أنماط مختلفة بناءً على خصائص الجهاز مثل عرض الشاشة والارتفاع والاتجاه. هذا يسمح بإنشاء تصاميم متجاوبة حقاً.
+                        </p>
+                    </div>
+
+                    <div class="code-example fade-in-up">
+                        <h3 class="content-subtitle" data-ar="نقاط التوقف الشائعة (Breakpoints)" data-en="Common Breakpoints">
+                            نقاط التوقف الشائعة (Breakpoints)
+                        </h3>
+                        <pre class="code-block"><code>/* Mobile First Approach */
+
+/* Mobile (< 640px) */
+.container {
+    width: 100%;
+    padding: 10px;
+}
+
+/* Tablet (640px - 1024px) */
+@media (min-width: 640px) {
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+
+/* Desktop (> 1024px) */
+@media (min-width: 1024px) {
+    .container {
+        width: 80%;
+        padding: 40px;
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="content-block fade-in-up">
+                        <h3 class="content-subtitle" data-ar="أنواع Media Queries المتقدمة" data-en="Advanced Media Query Types">
+                            أنواع Media Queries المتقدمة
+                        </h3>
+                        <ul class="feature-list">
+                            <li data-ar="(max-width) - تطبيق الأنماط للشاشات الأصغر من القيمة" data-en="(max-width) - apply styles for screens smaller than value">
+                                <strong>(max-width)</strong>: تطبيق الأنماط للشاشات الأصغر من القيمة
+                            </li>
+                            <li data-ar="(min-width) - تطبيق الأنماط للشاشات الأكبر من القيمة" data-en="(min-width) - apply styles for screens larger than value">
+                                <strong>(min-width)</strong>: تطبيق الأنماط للشاشات الأكبر من القيمة
+                            </li>
+                            <li data-ar="(orientation) - التحقق من اتجاه الشاشة (portrait/landscape)" data-en="(orientation) - check screen orientation (portrait/landscape)">
+                                <strong>(orientation)</strong>: التحقق من اتجاه الشاشة (portrait/landscape)
+                            </li>
+                            <li data-ar="(aspect-ratio) - التحقق من نسبة العرض إلى الارتفاع" data-en="(aspect-ratio) - check width to height ratio">
+                                <strong>(aspect-ratio)</strong>: التحقق من نسبة العرض إلى الارتفاع
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="code-example fade-in-up">
+                        <h3 class="content-subtitle" data-ar="مثال استثنائي متقدم" data-en="Advanced Exceptional Example">
+                            مثال استثنائي متقدم
+                        </h3>
+                        <pre class="code-block"><code>/* Responsive Grid Layout */
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+/* Mobile: 1 column */
+@media (max-width: 640px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 1025px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Large Desktop: 4 columns */
+@media (min-width: 1440px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}</code></pre>
+                    </div>
+
+                    <div class="demo-box fade-in-up">
+                        <h3 class="content-subtitle" data-ar="تطبيق عملي - شبكة متجاوبة" data-en="Live Demo - Responsive Grid">
+                            تطبيق عملي - شبكة متجاوبة
+                        </h3>
+                        <div class="responsive-grid-demo">
+                            <div class="grid-item" data-ar="العنصر 1" data-en="Item 1">العنصر 1</div>
+                            <div class="grid-item" data-ar="العنصر 2" data-en="Item 2">العنصر 2</div>
+                            <div class="grid-item" data-ar="العنصر 3" data-en="Item 3">العنصر 3</div>
+                            <div class="grid-item" data-ar="العنصر 4" data-en="Item 4">العنصر 4</div>
+                        </div>
+                        <p class="demo-note" data-ar="غيّر حجم نافذة المتصفح لرؤية الشبكة تتكيف مع أحجام الشاشات المختلفة" data-en="Resize your browser window to see the grid adapt to different screen sizes">
+                            غيّر حجم نافذة المتصفح لرؤية الشبكة تتكيف مع أحجام الشاشات المختلفة
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-container">
+                <div class="footer-content">
+                    <p data-ar="© 2026 Responsive>dev - جميع الحقوق محفوظة" data-en="© 2026 responsive>dev - All rights reserved">
+                        © 2026 Responsive>dev - جميع الحقوق محفوظة
+                    </p>
+                    <p data-ar="موقع تعليمي مخصص لشرح خصائص التصميم المتجاوب" data-en="An educational website dedicated to explaining responsive design properties">
+                        موقع تعليمي مخصص لشرح خصائص التصميم المتجاوب
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" title="العودة للأعلى">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
